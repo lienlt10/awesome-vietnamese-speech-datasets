@@ -1,0 +1,68 @@
+name: Add a dataset
+description: Suggest a Vietnamese speech dataset for the catalogue
+title: "[Dataset] "
+labels: ["new dataset"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Fill in what you know — leave a field blank rather than guessing.
+        A blank field is honest; a wrong number is worse than nothing.
+
+  - type: input
+    id: name
+    attributes:
+      label: Dataset name
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Primary source
+      description: The official page, paper, or the authors' own HF card — not a mirror.
+    validations:
+      required: true
+
+  - type: input
+    id: hours
+    attributes:
+      label: Hours of labeled audio
+
+  - type: dropdown
+    id: task
+    attributes:
+      label: Tasks
+      multiple: true
+      options: [asr, tts, s2tt, speaker-id, ser, dialect-id, diarization]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: labels
+    attributes:
+      label: How were the transcripts produced?
+      options:
+        - human
+        - pseudo (machine-generated)
+        - mixed
+        - none / not applicable
+        - unknown
+    validations:
+      required: true
+
+  - type: input
+    id: license
+    attributes:
+      label: Licence
+      description: e.g. CC-BY-4.0, CC0-1.0, research-only, unknown
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: What should someone know before downloading this?
+      description: >
+        The most valuable part of the entry. What does the audio actually sound like?
+        Where do the labels break down? What will bite them at 3am?
+    validations:
+      required: true
